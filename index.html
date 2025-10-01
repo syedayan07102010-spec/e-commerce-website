@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daraz-Ify - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;}
+    body{background:#fafafa;color:#222;}
+
+    /* Header */
+    header {
+      background:linear-gradient(45deg,#f85606,#f97316);
+      padding:15px 25px;
+      display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:1000;
+      box-shadow:0 3px 10px rgba(0,0,0,0.2);
+    }
+    .logo {display:flex;align-items:center;gap:10px;cursor:pointer;}
+    .logo img{width:45px;height:45px;border-radius:50%;background:white;padding:5px;}
+    .logo h1{font-size:26px;font-weight:700;color:white;}
+
+    nav {
+      display:flex;gap:20px;
+    }
+    nav a {
+      text-decoration:none;color:white;font-weight:500;position:relative;transition:0.3s;
+    }
+    nav a::after {
+      content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#fff;
+      transition:width 0.3s;
+    }
+    nav a:hover::after {width:100%;}
+
+    .cart-login{display:flex;align-items:center;gap:20px;color:white;}
+    .cart{position:relative;font-weight:600;cursor:pointer;font-size:22px;}
+    .cart .badge {
+      position:absolute;top:-8px;right:-10px;background:#fff;color:#f85606;
+      font-size:12px;padding:2px 6px;border-radius:50%;
+      box-shadow:0 2px 6px rgba(0,0,0,0.2);
+    }
+    .user {font-size:22px;cursor:pointer;}
+
+    /* Hamburger (Mobile menu button) */
+    .menu-toggle {
+      display:none;
+      font-size:28px;
+      color:white;
+      cursor:pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background:url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      height:500px;display:flex;align-items:center;justify-content:flex-start;
+      padding:50px;position:relative;color:white;
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;background:rgba(0,0,0,0.45);
+    }
+    .hero-content {max-width:550px;position:relative;z-index:2;}
+    .hero h2{font-size:48px;font-weight:700;margin-bottom:20px;line-height:1.2;}
+    .hero p{font-size:18px;margin-bottom:30px;color:#f0f0f0;}
+    .hero button {
+      background:linear-gradient(45deg,#f85606,#f97316);color:white;padding:14px 32px;
+      border:none;border-radius:30px;font-size:18px;font-weight:600;cursor:pointer;
+      transition:0.3s;box-shadow:0 4px 12px rgba(248,86,6,0.4);
+    }
+    .hero button:hover{transform:scale(1.05);}
+
+    /* Categories */
+    .categories {padding:60px;text-align:center;}
+    .categories h3{font-size:30px;margin-bottom:25px;color:#111;}
+
+    .categories-list {
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .categories-list a {
+      background:#fff;
+      border:1px solid #ddd;
+      padding:18px 30px;
+      border-radius:20px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:500;
+      color:#333;
+      text-decoration:none;
+      box-shadow:0 2px 6px rgba(0,0,0,0.05);
+      display:flex;align-items:center;gap:10px;
+    }
+
+    .categories-list a:hover {
+      background:#f85606;
+      color:white;
+      border-color:#f85606;
+      transform:translateY(-4px);
+      box-shadow:0 6px 15px rgba(248,86,6,0.3);
+    }
+
+    /* Products */
+    .products {
+      padding:40px;
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+    .card {
+      background:white;border-radius:20px;overflow:hidden;box-shadow:0 3px 15px rgba(0,0,0,0.1);
+      transition:0.3s;display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .card:hover {transform:translateY(-6px);}
+    .card img{width:100%;height:250px;object-fit:cover;transition:0.3s;}
+    .card:hover img{transform:scale(1.05);}
+    .card .info{padding:20px;text-align:center;}
+    .card h3{font-size:20px;margin-bottom:10px;color:#222;}
+    .card p{color:#f85606;font-weight:700;font-size:18px;margin-bottom:10px;}
+    .stars {color:#ffc107;font-size:14px;margin-bottom:12px;}
+    .card button {
+      background:linear-gradient(45deg,#f85606,#f97316);color:white;padding:12px 25px;border:none;border-radius:25px;
+      font-weight:600;cursor:pointer;transition:0.3s;
+    }
+    .card button:hover{transform:scale(1.05);}
+
+    /* Footer */
+    footer {
+      background:#111;color:white;padding:40px;margin-top:40px;
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;
+    }
+    footer h4{margin-bottom:12px;}
+    footer a {color:#aaa;text-decoration:none;display:block;margin-bottom:8px;font-size:14px;}
+    footer a:hover{color:#f85606;}
+
+    /* Mobile */
+    @media(max-width:768px){
+      .menu-toggle {display:block;}
+      nav {
+        display:none;
+        flex-direction:column;
+        background:#f85606;
+        position:absolute;top:70px;left:0;width:100%;
+        padding:15px;
+      }
+      nav.show {display:flex;}
+      nav a {padding:10px 0;}
+      .hero{height:auto;padding:30px;}
+      .hero h2{font-size:32px;}
+      .categories-list{gap:12px;}
+      .card img{height:200px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" alt="Logo">
+      <h1>Daraz-Ify</h1>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="menu">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div class="cart-login">
+      <div class="cart">🛒<span class="badge">0</span></div>
+      <div class="user">👤</div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Shop the Best Deals</h2>
+      <p>Discover exclusive products at unbeatable prices. Start shopping today and enjoy a premium shopping experience.</p>
+      <button>Shop Now</button>
+    </div>
+  </section>
+
+ <!-- Categories -->
+<section class="categories">
+  <h3>Shop by Category</h3>
+  <div class="categories-list">
+    <a href="#">📱 Electronics</a>
+    <a href="#">👗 Fashion</a>
+    <a href="#">🛒 Groceries</a>
+    <a href="#">🏠 Home & Living</a>
+    <a href="#">💄 Beauty</a>
+    <a href="#">⚽ Sports</a>
+    <a href="#">➕ More</a>
+  </div>
+</section>
+
+  <!-- Products -->
+  <section class="products">
+    <div class="card">
+      <img src="https://cdn.thewirecutter.com/wp-content/media/2025/09/BG-IPHONE-2048px_IPHONE-17-PRO-MAX_BACK.jpg" alt="Smartphone">
+      <div class="info">
+        <h3>Smartphone</h3>
+        <div class="stars">⭐⭐⭐⭐☆</div>
+        <p>$200</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://img.freepik.com/free-photo/black-headphones-black-textile_417767-625.jpg" alt="Headphones">
+      <div class="info">
+        <h3>Headphones</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>$50</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://brand.assets.adidas.com/image/upload/f_auto,q_auto:best,fl_lossy/if_w_gt_800,w_800/shoes_women_tcc_d_234be42564.jpg" alt="Shoes">
+      <div class="info">
+        <h3>Shoes</h3>
+        <div class="stars">⭐⭐⭐⭐☆</div>
+        <p>$40</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/71vAglKHZJL._AC_SL1500_.jpg" alt="Watch">
+      <div class="info">
+        <h3>Wrist Watch</h3>
+        <div class="stars">⭐⭐⭐☆☆</div>
+        <p>$70</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <h4>About</h4>
+      <a href="#">Our Story</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping</a>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("menu").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
